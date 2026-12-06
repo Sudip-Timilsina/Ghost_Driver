@@ -1,0 +1,47 @@
+{
+  "event": "finalization",
+  "status": "FINALIZED",
+  "expected_frame_ids": [
+    875075,
+    875076,
+    875077,
+    875078,
+    875079
+  ],
+  "duplicate_expected_frame_ids": {
+    "rgb": [],
+    "flow": []
+  },
+  "overflow_counts": {
+    "rgb": 0,
+    "flow": 0
+  },
+  "queue_high_water_marks": {
+    "rgb": 1,
+    "flow": 2
+  },
+  "max_pending_callback_events_per_sensor": 8,
+  "callback_errors": [],
+  "finalization_errors": [],
+  "late_during_finalization_count": 0,
+  "late_after_close_count_at_finalize": 0,
+  "active_callbacks_at_close": 0,
+  "queue_lengths_at_close": {
+    "rgb": 0,
+    "flow": 0
+  },
+  "pending_frame_ids_at_close": {
+    "rgb": [
+      875080,
+      875081
+    ],
+    "flow": [
+      875080,
+      875081
+    ]
+  },
+  "sensor_alive_after_stop": {
+    "rgb": true,
+    "flow": true
+  }
+}

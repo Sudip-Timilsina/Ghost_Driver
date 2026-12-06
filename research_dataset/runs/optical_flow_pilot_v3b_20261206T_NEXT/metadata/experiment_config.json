@@ -1,0 +1,45 @@
+{
+  "host": "127.0.0.1",
+  "port": 2000,
+  "timeout_seconds": 10.0,
+  "output_dir": "C:\\Users\\timil\\GhostDriver_CARLA\\carla-service\\research_dataset\\runs\\optical_flow_pilot_v3b_20261206T_NEXT",
+  "frame_count": 100,
+  "stationary_speed_threshold_mps": 0.1,
+  "stationary_consecutive_frames": 10,
+  "stationary_timeout_seconds": 60.0,
+  "sensor_timeout_seconds": 20.0,
+  "max_sensor_lag_frames": 8,
+  "timestamp_tolerance_seconds": 1e-06,
+  "interval_tolerance_seconds": 0.001,
+  "flow_thresholds": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "visualization_stride": 10,
+  "carla_version_required": "0.9.16",
+  "map_required": "Town10HD_Opt",
+  "resolution": [
+    1280,
+    720
+  ],
+  "camera_fov_degrees": 90.0,
+  "fixed_delta_seconds": 0.05,
+  "capture_fps": 20.0,
+  "vehicle_blueprint": "vehicle.tesla.model3",
+  "sensor_blueprints": {
+    "rgb": "sensor.camera.rgb",
+    "depth": "sensor.camera.depth",
+    "optical_flow": "sensor.camera.optical_flow"
+  },
+  "sensor_mount_relative_to_vehicle": {
+    "x": 1.5,
+    "y": 0.0,
+    "z": 1.4,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+  },
+  "flow_storage_note": "CARLA-converted float32 x/y components saved unchanged; no additional normalization",
+  "depth_storage_note": "Raw BGRA uint8 channels saved losslessly as NPY"
+}

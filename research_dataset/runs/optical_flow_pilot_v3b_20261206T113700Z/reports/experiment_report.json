@@ -1,0 +1,34 @@
+{
+  "status": "FAILED",
+  "execution_state": "FINISHED",
+  "requested_frames": 100,
+  "collected_frames": 0,
+  "errors": [
+    "RuntimeError: time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000"
+  ],
+  "cleanup_errors": [],
+  "started_utc": "2026-12-06T05:53:38.548081+00:00",
+  "limitations": [
+    "This is a stationary sensor-noise baseline, not a geometric accuracy validation.",
+    "CARLA optical-flow components are preserved as raw x/y floats; their time basis is unresolved.",
+    "Depth values are retained in the original encoded BGRA representation; axial/radial interpretation is not selected."
+  ],
+  "finished_utc": "2026-12-06T05:53:48.675823+00:00",
+  "callback_diagnostics": {
+    "by_sensor": {
+      "rgb": {
+        "callback_count": 0,
+        "recent_measurement_frame_ids": []
+      },
+      "depth": {
+        "callback_count": 0,
+        "recent_measurement_frame_ids": []
+      },
+      "optical_flow": {
+        "callback_count": 0,
+        "recent_measurement_frame_ids": []
+      }
+    },
+    "lag_failure": null
+  }
+}

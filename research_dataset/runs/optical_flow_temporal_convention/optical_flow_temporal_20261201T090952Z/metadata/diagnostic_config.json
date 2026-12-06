@@ -1,0 +1,48 @@
+{
+  "host": "127.0.0.1",
+  "port": 2000,
+  "connection_timeout_seconds": 10.0,
+  "sensor_timeout_seconds": 15.0,
+  "max_pending_callback_events": 8,
+  "output_dir": "C:\\Users\\timil\\GhostDriver_CARLA\\carla-service\\research_dataset\\runs\\optical_flow_temporal_convention\\optical_flow_temporal_20261201T090952Z",
+  "preflight_only": true,
+  "width": 1280,
+  "height": 720,
+  "fov_degrees": 90.0,
+  "target_blueprint": "static.prop.advertisement",
+  "target_distance_m": 20.0,
+  "target_speed_mps": 2.0,
+  "target_interior_margin_px": 8,
+  "still_duration_seconds": 0.2,
+  "motion_duration_seconds": 0.4,
+  "principal_point_convention": "image_dimension_midpoint",
+  "timestamp_tolerance_seconds": 1e-05,
+  "minimum_landmarks": 8,
+  "preflight_still_frames": 3,
+  "preflight_move_steps": 2,
+  "minimum_target_bbox_area_fraction": 0.005,
+  "minimum_preflight_landmarks": 20,
+  "minimum_landmark_tracking_success_ratio": 0.6,
+  "minimum_rgb_direction_cosine": 0.8,
+  "rgb_displacement_relative_tolerance": 0.35,
+  "rgb_displacement_absolute_tolerance_px": 1.0,
+  "minimum_steady_motion_samples": 4,
+  "classification_relative_error_tolerance": 0.2,
+  "time_steps_seconds": [
+    0.05,
+    0.1
+  ],
+  "physical_target_speed_mps": 2.0,
+  "target_translation_per_capture_m": {
+    "0.05": 0.1,
+    "0.1": 0.2
+  },
+  "depth_model": "not used; target geometry and transforms define projection",
+  "synchronization_policy": {
+    "pairing": "exact callback frame ID and timestamp against world snapshot",
+    "max_callback_flush_ticks": 2,
+    "max_callback_flush_wait_seconds": 1.0,
+    "raw_callback_archive": "config_<label>/callback_raw/<sensor>/",
+    "do_not_substitute_neighboring_frames": true
+  }
+}

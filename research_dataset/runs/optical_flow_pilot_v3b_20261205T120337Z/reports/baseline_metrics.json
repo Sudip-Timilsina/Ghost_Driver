@@ -1,0 +1,66 @@
+{
+  "frame_count": 1,
+  "flow_metrics": {
+    "mean_horizontal_flow": {
+      "mean_across_frames": -0.0009765625,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": -0.0009765625,
+      "maximum_across_frames": -0.0009765625
+    },
+    "mean_vertical_flow": {
+      "mean_across_frames": -0.0009765625,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": -0.0009765625,
+      "maximum_across_frames": -0.0009765625
+    },
+    "mean_flow_magnitude": {
+      "mean_across_frames": 0.001381067675538361,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": 0.001381067675538361,
+      "maximum_across_frames": 0.001381067675538361
+    },
+    "median_flow_magnitude": {
+      "mean_across_frames": 0.0013810679083690047,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": 0.0013810679083690047,
+      "maximum_across_frames": 0.0013810679083690047
+    },
+    "maximum_flow_magnitude": {
+      "mean_across_frames": 0.0013810679083690047,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": 0.0013810679083690047,
+      "maximum_across_frames": 0.0013810679083690047
+    },
+    "flow_magnitude_standard_deviation": {
+      "mean_across_frames": 2.3283064365386963e-10,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": 2.3283064365386963e-10,
+      "maximum_across_frames": 2.3283064365386963e-10
+    },
+    "component_standard_deviation_x": {
+      "mean_across_frames": 0.0,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": 0.0,
+      "maximum_across_frames": 0.0
+    },
+    "component_standard_deviation_y": {
+      "mean_across_frames": 0.0,
+      "standard_deviation_across_frames": 0.0,
+      "minimum_across_frames": 0.0,
+      "maximum_across_frames": 0.0
+    },
+    "percentage_pixels_above_magnitude_threshold": {
+      "0.01": 0.0,
+      "0.05": 0.0,
+      "0.1": 0.0
+    }
+  },
+  "rgb_depth_frame_differences": [
+    {
+      "frame_id": 189600,
+      "timestamp": 1933.7609167136252,
+      "rgb_mean_absolute_difference": null,
+      "depth_mean_absolute_difference_m": null
+    }
+  ]
+}

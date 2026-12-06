@@ -1,0 +1,164 @@
+{
+  "status": "INCOMPLETE",
+  "execution_state": "FINISHED",
+  "requested_frames": 100,
+  "collected_frames": 1,
+  "errors": [
+    "FrameSynchronizationError: Frame 80534 is missing after 9 later ticks; missing ['rgb', 'depth', 'optical_flow']"
+  ],
+  "cleanup_errors": [],
+  "started_utc": "2026-12-06T06:08:58.257375+00:00",
+  "limitations": [
+    "This is a stationary sensor-noise baseline, not a geometric accuracy validation.",
+    "CARLA optical-flow components are preserved as raw x/y floats; their time basis is unresolved.",
+    "Depth values are retained in the original encoded BGRA representation; axial/radial interpretation is not selected."
+  ],
+  "stationary_check": {
+    "last_frame_id": 80532,
+    "consecutive_frames_required": 10,
+    "measured_speeds_mps": [
+      0.4899999797344208,
+      0.9800000786781311,
+      1.470000147819519,
+      1.9600002765655518,
+      2.450000286102295,
+      2.93999981880188,
+      2.064596414583248,
+      0.7380887269988408,
+      0.11209687590606358,
+      0.15056157112124005,
+      0.23337243497379043,
+      0.23370592296123624,
+      0.2014352530241328,
+      0.16076640784761995,
+      0.12242104858196352,
+      0.09031110257034226,
+      0.06511270254871193,
+      0.04613757879364431,
+      0.03224962949847496,
+      0.02229563705657755,
+      0.015275287441924367,
+      0.010385398752988903,
+      0.0070167728715884005,
+      0.004712733908996122,
+      0.003150510608097871
+    ],
+    "speed_threshold_mps": 0.1,
+    "passed": true
+  },
+  "failure_diagnostics": {
+    "stage": "non-CARLA collector operation",
+    "current_carla_call": null,
+    "exception": "FrameSynchronizationError: Frame 80534 is missing after 9 later ticks; missing ['rgb', 'depth', 'optical_flow']"
+  },
+  "finished_utc": "2026-12-06T06:08:59.910279+00:00",
+  "callback_diagnostics": {
+    "by_sensor": {
+      "rgb": {
+        "callback_count": 8,
+        "recent_measurement_frame_ids": [
+          80533,
+          80535,
+          80536,
+          80537,
+          80538,
+          80539,
+          80540,
+          80541
+        ]
+      },
+      "depth": {
+        "callback_count": 8,
+        "recent_measurement_frame_ids": [
+          80533,
+          80535,
+          80536,
+          80537,
+          80538,
+          80539,
+          80540,
+          80541
+        ]
+      },
+      "optical_flow": {
+        "callback_count": 7,
+        "recent_measurement_frame_ids": [
+          80533,
+          80535,
+          80536,
+          80537,
+          80538,
+          80539,
+          80540
+        ]
+      }
+    },
+    "lag_failure": {
+      "world_tick_frame_id": 80543,
+      "expected_frame_id": 80534,
+      "lag_frames": 9,
+      "missing_sensors": [
+        "rgb",
+        "depth",
+        "optical_flow"
+      ],
+      "queued_frame_ids": {
+        "rgb": {
+          "total_queued": 0,
+          "frame_ids": [],
+          "truncated": false
+        },
+        "depth": {
+          "total_queued": 0,
+          "frame_ids": [],
+          "truncated": false
+        },
+        "optical_flow": {
+          "total_queued": 0,
+          "frame_ids": [],
+          "truncated": false
+        }
+      },
+      "stored_frame_map_ids": {
+        "rgb": {
+          "total_stored": 7,
+          "frame_ids": [
+            80535,
+            80536,
+            80537,
+            80538,
+            80539,
+            80540,
+            80541
+          ],
+          "truncated": false
+        },
+        "depth": {
+          "total_stored": 7,
+          "frame_ids": [
+            80535,
+            80536,
+            80537,
+            80538,
+            80539,
+            80540,
+            80541
+          ],
+          "truncated": false
+        },
+        "optical_flow": {
+          "total_stored": 6,
+          "frame_ids": [
+            80535,
+            80536,
+            80537,
+            80538,
+            80539,
+            80540
+          ],
+          "truncated": false
+        }
+      }
+    }
+  }
+}

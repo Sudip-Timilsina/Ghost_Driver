@@ -1,0 +1,50 @@
+{
+  "status": "INCOMPLETE",
+  "execution_state": "FINISHED",
+  "requested_frames": 100,
+  "collected_frames": 1,
+  "errors": [
+    "FrameSynchronizationError: Frame 189601 is missing after 9 later ticks; missing ['rgb', 'depth', 'optical_flow']"
+  ],
+  "cleanup_errors": [],
+  "started_utc": "2026-12-05T12:29:49.213538+00:00",
+  "limitations": [
+    "This is a stationary sensor-noise baseline, not a geometric accuracy validation.",
+    "CARLA optical-flow components are preserved as raw x/y floats; their time basis is unresolved.",
+    "Depth values are retained in the original encoded BGRA representation; axial/radial interpretation is not selected."
+  ],
+  "stationary_check": {
+    "last_frame_id": 189599,
+    "consecutive_frames_required": 10,
+    "measured_speeds_mps": [
+      0.4899999797344208,
+      0.9800000786781311,
+      1.470000147819519,
+      1.9600002765655518,
+      2.450000286102295,
+      2.93999981880188,
+      2.064596414583248,
+      0.7380887269988408,
+      0.11209687590606358,
+      0.15056157112124005,
+      0.23337243497379043,
+      0.23370592296123624,
+      0.2014352530241328,
+      0.16076640784761995,
+      0.12242104858196352,
+      0.09031110257034226,
+      0.06511270254871193,
+      0.04613757879364431,
+      0.03224962949847496,
+      0.02229563705657755,
+      0.015275287441924367,
+      0.010385398752988903,
+      0.0070167728715884005,
+      0.004712733908996122,
+      0.003150510608097871
+    ],
+    "speed_threshold_mps": 0.1,
+    "passed": true
+  },
+  "finished_utc": "2026-12-05T12:29:51.818615+00:00"
+}

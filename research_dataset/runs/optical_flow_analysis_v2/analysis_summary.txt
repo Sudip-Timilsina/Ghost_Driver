@@ -1,0 +1,391 @@
+CARLA Optical-Flow Pilot v2 — Offline Analysis
+Overall status: INCONCLUSIVE
+Checks: 363 passed, 0 failed
+
+CHECKS
+[PASS] pilot_report_readable: C:\Users\timil\GhostDriver_CARLA\carla-service\research_dataset\runs\optical_flow_pilot_v2_20261130T093623Z\pilot_report.json
+[PASS] resolution_matches_analysis: Report resolution=[1280, 720]; analysis expects [1280, 720]
+[PASS] capture_list_present: 70 captures
+[PASS] capture_records_are_objects: Every capture entry is a JSON object
+[PASS] frame_id_order: Frame IDs are present and strictly increasing
+[PASS] timestamp_order: Timestamps are finite and strictly increasing
+[PASS] consecutive_frame_ids: Capture frame IDs are consecutive
+[PASS] timestamp_intervals_match_simulation: Timestamp differences match fixed_delta_seconds=0.05
+[PASS] capture_phase_order: Observed phase blocks: ['stationary', 'controlled_motion']
+[PASS] rgb_exists_capture_0: stationary_000_00942452.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_0: stationary_000_00942452.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_0: stationary_000_00942452.flow.f32: exists
+[PASS] flow_byte_count_capture_0: stationary_000_00942452.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_0: stationary_000_00942452.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_1: stationary_001_00942453.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_1: stationary_001_00942453.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_1: stationary_001_00942453.flow.f32: exists
+[PASS] flow_byte_count_capture_1: stationary_001_00942453.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_1: stationary_001_00942453.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_2: stationary_002_00942454.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_2: stationary_002_00942454.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_2: stationary_002_00942454.flow.f32: exists
+[PASS] flow_byte_count_capture_2: stationary_002_00942454.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_2: stationary_002_00942454.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_3: stationary_003_00942455.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_3: stationary_003_00942455.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_3: stationary_003_00942455.flow.f32: exists
+[PASS] flow_byte_count_capture_3: stationary_003_00942455.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_3: stationary_003_00942455.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_4: stationary_004_00942456.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_4: stationary_004_00942456.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_4: stationary_004_00942456.flow.f32: exists
+[PASS] flow_byte_count_capture_4: stationary_004_00942456.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_4: stationary_004_00942456.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_5: stationary_005_00942457.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_5: stationary_005_00942457.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_5: stationary_005_00942457.flow.f32: exists
+[PASS] flow_byte_count_capture_5: stationary_005_00942457.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_5: stationary_005_00942457.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_6: stationary_006_00942458.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_6: stationary_006_00942458.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_6: stationary_006_00942458.flow.f32: exists
+[PASS] flow_byte_count_capture_6: stationary_006_00942458.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_6: stationary_006_00942458.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_7: stationary_007_00942459.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_7: stationary_007_00942459.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_7: stationary_007_00942459.flow.f32: exists
+[PASS] flow_byte_count_capture_7: stationary_007_00942459.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_7: stationary_007_00942459.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_8: stationary_008_00942460.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_8: stationary_008_00942460.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_8: stationary_008_00942460.flow.f32: exists
+[PASS] flow_byte_count_capture_8: stationary_008_00942460.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_8: stationary_008_00942460.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_9: stationary_009_00942461.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_9: stationary_009_00942461.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_9: stationary_009_00942461.flow.f32: exists
+[PASS] flow_byte_count_capture_9: stationary_009_00942461.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_9: stationary_009_00942461.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_10: controlled_motion_000_00942462.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_10: controlled_motion_000_00942462.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_10: controlled_motion_000_00942462.flow.f32: exists
+[PASS] flow_byte_count_capture_10: controlled_motion_000_00942462.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_10: controlled_motion_000_00942462.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_11: controlled_motion_001_00942463.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_11: controlled_motion_001_00942463.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_11: controlled_motion_001_00942463.flow.f32: exists
+[PASS] flow_byte_count_capture_11: controlled_motion_001_00942463.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_11: controlled_motion_001_00942463.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_12: controlled_motion_002_00942464.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_12: controlled_motion_002_00942464.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_12: controlled_motion_002_00942464.flow.f32: exists
+[PASS] flow_byte_count_capture_12: controlled_motion_002_00942464.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_12: controlled_motion_002_00942464.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_13: controlled_motion_003_00942465.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_13: controlled_motion_003_00942465.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_13: controlled_motion_003_00942465.flow.f32: exists
+[PASS] flow_byte_count_capture_13: controlled_motion_003_00942465.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_13: controlled_motion_003_00942465.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_14: controlled_motion_004_00942466.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_14: controlled_motion_004_00942466.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_14: controlled_motion_004_00942466.flow.f32: exists
+[PASS] flow_byte_count_capture_14: controlled_motion_004_00942466.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_14: controlled_motion_004_00942466.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_15: controlled_motion_005_00942467.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_15: controlled_motion_005_00942467.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_15: controlled_motion_005_00942467.flow.f32: exists
+[PASS] flow_byte_count_capture_15: controlled_motion_005_00942467.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_15: controlled_motion_005_00942467.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_16: controlled_motion_006_00942468.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_16: controlled_motion_006_00942468.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_16: controlled_motion_006_00942468.flow.f32: exists
+[PASS] flow_byte_count_capture_16: controlled_motion_006_00942468.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_16: controlled_motion_006_00942468.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_17: controlled_motion_007_00942469.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_17: controlled_motion_007_00942469.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_17: controlled_motion_007_00942469.flow.f32: exists
+[PASS] flow_byte_count_capture_17: controlled_motion_007_00942469.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_17: controlled_motion_007_00942469.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_18: controlled_motion_008_00942470.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_18: controlled_motion_008_00942470.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_18: controlled_motion_008_00942470.flow.f32: exists
+[PASS] flow_byte_count_capture_18: controlled_motion_008_00942470.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_18: controlled_motion_008_00942470.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_19: controlled_motion_009_00942471.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_19: controlled_motion_009_00942471.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_19: controlled_motion_009_00942471.flow.f32: exists
+[PASS] flow_byte_count_capture_19: controlled_motion_009_00942471.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_19: controlled_motion_009_00942471.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_20: controlled_motion_010_00942472.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_20: controlled_motion_010_00942472.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_20: controlled_motion_010_00942472.flow.f32: exists
+[PASS] flow_byte_count_capture_20: controlled_motion_010_00942472.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_20: controlled_motion_010_00942472.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_21: controlled_motion_011_00942473.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_21: controlled_motion_011_00942473.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_21: controlled_motion_011_00942473.flow.f32: exists
+[PASS] flow_byte_count_capture_21: controlled_motion_011_00942473.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_21: controlled_motion_011_00942473.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_22: controlled_motion_012_00942474.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_22: controlled_motion_012_00942474.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_22: controlled_motion_012_00942474.flow.f32: exists
+[PASS] flow_byte_count_capture_22: controlled_motion_012_00942474.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_22: controlled_motion_012_00942474.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_23: controlled_motion_013_00942475.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_23: controlled_motion_013_00942475.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_23: controlled_motion_013_00942475.flow.f32: exists
+[PASS] flow_byte_count_capture_23: controlled_motion_013_00942475.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_23: controlled_motion_013_00942475.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_24: controlled_motion_014_00942476.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_24: controlled_motion_014_00942476.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_24: controlled_motion_014_00942476.flow.f32: exists
+[PASS] flow_byte_count_capture_24: controlled_motion_014_00942476.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_24: controlled_motion_014_00942476.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_25: controlled_motion_015_00942477.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_25: controlled_motion_015_00942477.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_25: controlled_motion_015_00942477.flow.f32: exists
+[PASS] flow_byte_count_capture_25: controlled_motion_015_00942477.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_25: controlled_motion_015_00942477.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_26: controlled_motion_016_00942478.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_26: controlled_motion_016_00942478.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_26: controlled_motion_016_00942478.flow.f32: exists
+[PASS] flow_byte_count_capture_26: controlled_motion_016_00942478.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_26: controlled_motion_016_00942478.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_27: controlled_motion_017_00942479.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_27: controlled_motion_017_00942479.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_27: controlled_motion_017_00942479.flow.f32: exists
+[PASS] flow_byte_count_capture_27: controlled_motion_017_00942479.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_27: controlled_motion_017_00942479.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_28: controlled_motion_018_00942480.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_28: controlled_motion_018_00942480.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_28: controlled_motion_018_00942480.flow.f32: exists
+[PASS] flow_byte_count_capture_28: controlled_motion_018_00942480.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_28: controlled_motion_018_00942480.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_29: controlled_motion_019_00942481.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_29: controlled_motion_019_00942481.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_29: controlled_motion_019_00942481.flow.f32: exists
+[PASS] flow_byte_count_capture_29: controlled_motion_019_00942481.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_29: controlled_motion_019_00942481.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_30: controlled_motion_020_00942482.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_30: controlled_motion_020_00942482.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_30: controlled_motion_020_00942482.flow.f32: exists
+[PASS] flow_byte_count_capture_30: controlled_motion_020_00942482.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_30: controlled_motion_020_00942482.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_31: controlled_motion_021_00942483.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_31: controlled_motion_021_00942483.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_31: controlled_motion_021_00942483.flow.f32: exists
+[PASS] flow_byte_count_capture_31: controlled_motion_021_00942483.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_31: controlled_motion_021_00942483.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_32: controlled_motion_022_00942484.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_32: controlled_motion_022_00942484.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_32: controlled_motion_022_00942484.flow.f32: exists
+[PASS] flow_byte_count_capture_32: controlled_motion_022_00942484.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_32: controlled_motion_022_00942484.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_33: controlled_motion_023_00942485.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_33: controlled_motion_023_00942485.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_33: controlled_motion_023_00942485.flow.f32: exists
+[PASS] flow_byte_count_capture_33: controlled_motion_023_00942485.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_33: controlled_motion_023_00942485.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_34: controlled_motion_024_00942486.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_34: controlled_motion_024_00942486.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_34: controlled_motion_024_00942486.flow.f32: exists
+[PASS] flow_byte_count_capture_34: controlled_motion_024_00942486.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_34: controlled_motion_024_00942486.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_35: controlled_motion_025_00942487.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_35: controlled_motion_025_00942487.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_35: controlled_motion_025_00942487.flow.f32: exists
+[PASS] flow_byte_count_capture_35: controlled_motion_025_00942487.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_35: controlled_motion_025_00942487.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_36: controlled_motion_026_00942488.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_36: controlled_motion_026_00942488.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_36: controlled_motion_026_00942488.flow.f32: exists
+[PASS] flow_byte_count_capture_36: controlled_motion_026_00942488.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_36: controlled_motion_026_00942488.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_37: controlled_motion_027_00942489.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_37: controlled_motion_027_00942489.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_37: controlled_motion_027_00942489.flow.f32: exists
+[PASS] flow_byte_count_capture_37: controlled_motion_027_00942489.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_37: controlled_motion_027_00942489.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_38: controlled_motion_028_00942490.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_38: controlled_motion_028_00942490.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_38: controlled_motion_028_00942490.flow.f32: exists
+[PASS] flow_byte_count_capture_38: controlled_motion_028_00942490.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_38: controlled_motion_028_00942490.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_39: controlled_motion_029_00942491.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_39: controlled_motion_029_00942491.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_39: controlled_motion_029_00942491.flow.f32: exists
+[PASS] flow_byte_count_capture_39: controlled_motion_029_00942491.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_39: controlled_motion_029_00942491.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_40: controlled_motion_030_00942492.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_40: controlled_motion_030_00942492.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_40: controlled_motion_030_00942492.flow.f32: exists
+[PASS] flow_byte_count_capture_40: controlled_motion_030_00942492.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_40: controlled_motion_030_00942492.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_41: controlled_motion_031_00942493.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_41: controlled_motion_031_00942493.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_41: controlled_motion_031_00942493.flow.f32: exists
+[PASS] flow_byte_count_capture_41: controlled_motion_031_00942493.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_41: controlled_motion_031_00942493.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_42: controlled_motion_032_00942494.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_42: controlled_motion_032_00942494.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_42: controlled_motion_032_00942494.flow.f32: exists
+[PASS] flow_byte_count_capture_42: controlled_motion_032_00942494.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_42: controlled_motion_032_00942494.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_43: controlled_motion_033_00942495.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_43: controlled_motion_033_00942495.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_43: controlled_motion_033_00942495.flow.f32: exists
+[PASS] flow_byte_count_capture_43: controlled_motion_033_00942495.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_43: controlled_motion_033_00942495.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_44: controlled_motion_034_00942496.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_44: controlled_motion_034_00942496.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_44: controlled_motion_034_00942496.flow.f32: exists
+[PASS] flow_byte_count_capture_44: controlled_motion_034_00942496.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_44: controlled_motion_034_00942496.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_45: controlled_motion_035_00942497.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_45: controlled_motion_035_00942497.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_45: controlled_motion_035_00942497.flow.f32: exists
+[PASS] flow_byte_count_capture_45: controlled_motion_035_00942497.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_45: controlled_motion_035_00942497.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_46: controlled_motion_036_00942498.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_46: controlled_motion_036_00942498.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_46: controlled_motion_036_00942498.flow.f32: exists
+[PASS] flow_byte_count_capture_46: controlled_motion_036_00942498.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_46: controlled_motion_036_00942498.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_47: controlled_motion_037_00942499.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_47: controlled_motion_037_00942499.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_47: controlled_motion_037_00942499.flow.f32: exists
+[PASS] flow_byte_count_capture_47: controlled_motion_037_00942499.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_47: controlled_motion_037_00942499.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_48: controlled_motion_038_00942500.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_48: controlled_motion_038_00942500.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_48: controlled_motion_038_00942500.flow.f32: exists
+[PASS] flow_byte_count_capture_48: controlled_motion_038_00942500.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_48: controlled_motion_038_00942500.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_49: controlled_motion_039_00942501.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_49: controlled_motion_039_00942501.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_49: controlled_motion_039_00942501.flow.f32: exists
+[PASS] flow_byte_count_capture_49: controlled_motion_039_00942501.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_49: controlled_motion_039_00942501.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_50: controlled_motion_040_00942502.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_50: controlled_motion_040_00942502.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_50: controlled_motion_040_00942502.flow.f32: exists
+[PASS] flow_byte_count_capture_50: controlled_motion_040_00942502.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_50: controlled_motion_040_00942502.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_51: controlled_motion_041_00942503.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_51: controlled_motion_041_00942503.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_51: controlled_motion_041_00942503.flow.f32: exists
+[PASS] flow_byte_count_capture_51: controlled_motion_041_00942503.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_51: controlled_motion_041_00942503.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_52: controlled_motion_042_00942504.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_52: controlled_motion_042_00942504.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_52: controlled_motion_042_00942504.flow.f32: exists
+[PASS] flow_byte_count_capture_52: controlled_motion_042_00942504.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_52: controlled_motion_042_00942504.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_53: controlled_motion_043_00942505.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_53: controlled_motion_043_00942505.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_53: controlled_motion_043_00942505.flow.f32: exists
+[PASS] flow_byte_count_capture_53: controlled_motion_043_00942505.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_53: controlled_motion_043_00942505.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_54: controlled_motion_044_00942506.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_54: controlled_motion_044_00942506.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_54: controlled_motion_044_00942506.flow.f32: exists
+[PASS] flow_byte_count_capture_54: controlled_motion_044_00942506.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_54: controlled_motion_044_00942506.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_55: controlled_motion_045_00942507.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_55: controlled_motion_045_00942507.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_55: controlled_motion_045_00942507.flow.f32: exists
+[PASS] flow_byte_count_capture_55: controlled_motion_045_00942507.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_55: controlled_motion_045_00942507.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_56: controlled_motion_046_00942508.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_56: controlled_motion_046_00942508.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_56: controlled_motion_046_00942508.flow.f32: exists
+[PASS] flow_byte_count_capture_56: controlled_motion_046_00942508.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_56: controlled_motion_046_00942508.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_57: controlled_motion_047_00942509.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_57: controlled_motion_047_00942509.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_57: controlled_motion_047_00942509.flow.f32: exists
+[PASS] flow_byte_count_capture_57: controlled_motion_047_00942509.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_57: controlled_motion_047_00942509.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_58: controlled_motion_048_00942510.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_58: controlled_motion_048_00942510.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_58: controlled_motion_048_00942510.flow.f32: exists
+[PASS] flow_byte_count_capture_58: controlled_motion_048_00942510.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_58: controlled_motion_048_00942510.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_59: controlled_motion_049_00942511.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_59: controlled_motion_049_00942511.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_59: controlled_motion_049_00942511.flow.f32: exists
+[PASS] flow_byte_count_capture_59: controlled_motion_049_00942511.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_59: controlled_motion_049_00942511.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_60: controlled_motion_050_00942512.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_60: controlled_motion_050_00942512.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_60: controlled_motion_050_00942512.flow.f32: exists
+[PASS] flow_byte_count_capture_60: controlled_motion_050_00942512.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_60: controlled_motion_050_00942512.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_61: controlled_motion_051_00942513.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_61: controlled_motion_051_00942513.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_61: controlled_motion_051_00942513.flow.f32: exists
+[PASS] flow_byte_count_capture_61: controlled_motion_051_00942513.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_61: controlled_motion_051_00942513.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_62: controlled_motion_052_00942514.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_62: controlled_motion_052_00942514.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_62: controlled_motion_052_00942514.flow.f32: exists
+[PASS] flow_byte_count_capture_62: controlled_motion_052_00942514.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_62: controlled_motion_052_00942514.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_63: controlled_motion_053_00942515.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_63: controlled_motion_053_00942515.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_63: controlled_motion_053_00942515.flow.f32: exists
+[PASS] flow_byte_count_capture_63: controlled_motion_053_00942515.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_63: controlled_motion_053_00942515.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_64: controlled_motion_054_00942516.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_64: controlled_motion_054_00942516.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_64: controlled_motion_054_00942516.flow.f32: exists
+[PASS] flow_byte_count_capture_64: controlled_motion_054_00942516.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_64: controlled_motion_054_00942516.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_65: controlled_motion_055_00942517.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_65: controlled_motion_055_00942517.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_65: controlled_motion_055_00942517.flow.f32: exists
+[PASS] flow_byte_count_capture_65: controlled_motion_055_00942517.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_65: controlled_motion_055_00942517.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_66: controlled_motion_056_00942518.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_66: controlled_motion_056_00942518.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_66: controlled_motion_056_00942518.flow.f32: exists
+[PASS] flow_byte_count_capture_66: controlled_motion_056_00942518.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_66: controlled_motion_056_00942518.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_67: controlled_motion_057_00942519.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_67: controlled_motion_057_00942519.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_67: controlled_motion_057_00942519.flow.f32: exists
+[PASS] flow_byte_count_capture_67: controlled_motion_057_00942519.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_67: controlled_motion_057_00942519.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_68: controlled_motion_058_00942520.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_68: controlled_motion_058_00942520.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_68: controlled_motion_058_00942520.flow.f32: exists
+[PASS] flow_byte_count_capture_68: controlled_motion_058_00942520.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_68: controlled_motion_058_00942520.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] rgb_exists_capture_69: controlled_motion_059_00942521.rgb.bgra: exists
+[PASS] rgb_byte_count_capture_69: controlled_motion_059_00942521.rgb.bgra: expected 3686400, got 3686400
+[PASS] flow_exists_capture_69: controlled_motion_059_00942521.flow.f32: exists
+[PASS] flow_byte_count_capture_69: controlled_motion_059_00942521.flow.f32: expected 7372800, got 7372800
+[PASS] flow_finite_and_range_capture_69: controlled_motion_059_00942521.flow.f32: 0 non-finite pixels; 0 components outside [-2, 2]
+[PASS] frame_decoding_and_analysis: All referenced frames were decoded
+[PASS] all_flow_finite: Non-finite flow pixels across captures: 0
+[PASS] all_flow_components_within_documented_range: Components outside documented [-2, 2] range: 0
+[PASS] rgb_flow_frame_ids_paired: Each RGB and flow file is referenced by the same capture frame ID
+
+OBSERVATIONS
+- The phase named stationary had measured start-to-end horizontal movement of 0.000000 m (3D: 0.001488 m) and accumulated horizontal movement of 0.000000 m (3D path: 0.001488 m).
+- Measured controlled-motion start-to-end horizontal displacement: 9.510347 m (3D: 9.510347 m); accumulated horizontal/3D path: 9.510361/9.510849 m.
+- stationary speed from report velocity records: average 0.0146 km/h; maximum 0.0550 km/h.
+- controlled_motion speed from report velocity records: average 11.5417 km/h; maximum 21.7286 km/h.
+- For the current-frame endpoint hypothesis, mean per-pair direction cosine averaged 0.0961 across 68 RGB intervals.
+- Current-endpoint CARLA/Farneback magnitude Pearson correlations were available for 68 intervals (median 0.5343); this indicates magnitude association only, not scale agreement.
+- Using the previous-frame flow endpoint instead gave mean direction cosine 0.1004; neither endpoint hypothesis shows strong directional agreement in this pilot.
+- Best per-interval component-sign hypotheses: {'vy_reversed': 53, 'both_reversed': 7, 'vx_reversed': 4, 'same': 4}; 'vy_reversed' was most frequent (53/68). The variation prevents concluding a stable component sign convention from this comparison.
+- The exploratory spatial alignment search reached its +/-16-pixel boundary in 67/68 intervals; this does not establish a stable spatial registration.
+- controlled_motion measured 59 position steps; 77.97% projected along that phase's net displacement.
+
+UNRESOLVED QUESTIONS
+- CARLA's optical-flow sensor frame convention is not established by the report. Each adjacent RGB interval is therefore compared against both endpoint flow samples; the current-frame sample is shown in primary comparison images.
+- Farneback estimates image motion and is not ground truth. Agreement does not independently validate CARLA's physical scale or calibration.
+
+LIMITATIONS
+- Farneback is an independent approximate image-motion estimator, not ground truth.
+- CARLA flow magnitudes are compared in their stored component units against Farneback pixels/frame; no undocumented conversion is assumed.
+- Primary comparison uses the current capture's flow sample for the preceding RGB interval; the previous endpoint is also evaluated because the sensor interval convention is uncertain.
+- This single pilot does not establish accuracy across scenes, speeds, weather, camera configurations, or runtime conditions.
+- The reported component bounds are checked as the documented [-2, 2] range; values are not clipped.

@@ -1,0 +1,2 @@
+frame_id,timestamp,mean_horizontal_flow,mean_vertical_flow,mean_flow_magnitude,median_flow_magnitude,maximum_flow_magnitude,flow_magnitude_standard_deviation,component_standard_deviation_x,component_standard_deviation_y,rgb_mean_absolute_difference,depth_mean_absolute_difference_m,percentage_above_magnitude_0.01,percentage_above_magnitude_0.05,percentage_above_magnitude_0.1
+189600,1933.7609167136252,-0.0009765625,-0.0009765625,0.001381067675538361,0.0013810679083690047,0.0013810679083690047,2.3283064365386963e-10,0.0,0.0,,,0.0,0.0,0.0

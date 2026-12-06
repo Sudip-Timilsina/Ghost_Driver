@@ -1,0 +1,38 @@
+{
+  "frames": [
+    {
+      "frame_id": 179813,
+      "timestamp": 1786.9159926399589,
+      "files": {
+        "rgb": "rgb\\frame_00179813.png",
+        "depth_raw_bgra_npy": "depth\\frame_00179813.npy",
+        "optical_flow_raw_float32_npy": "optical_flow\\frame_00179813.npy"
+      },
+      "vehicle_transform": {
+        "location": {
+          "x": -64.64484405517578,
+          "y": 24.471010208129883,
+          "z": 0.0015126037178561091
+        },
+        "rotation_degrees": {
+          "pitch": 0.0,
+          "yaw": 0.15919795632362366,
+          "roll": 0.0
+        }
+      },
+      "camera_transform": {
+        "location": {
+          "x": -63.14484786987305,
+          "y": 24.475177764892578,
+          "z": 1.401512622833252
+        },
+        "rotation_degrees": {
+          "pitch": 0.0,
+          "yaw": 0.15919795632362366,
+          "roll": 0.0
+        }
+      },
+      "vehicle_speed_mps": 0.0
+    }
+  ]
+}

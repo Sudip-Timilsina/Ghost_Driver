@@ -1,0 +1,37 @@
+{
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "connection_attempt": {
+    "host": "127.0.0.1",
+    "port": 2000
+  },
+  "required_carla_version": "0.9.16",
+  "required_map": "Town10HD_Opt",
+  "connection_verified": true,
+  "carla_client_version": "0.9.16",
+  "carla_server_version": "0.9.16",
+  "map_name": "Town10HD_Opt",
+  "weather_before_capture": {
+    "cloudiness": 20.0,
+    "precipitation": 0.0,
+    "precipitation_deposits": 0.0,
+    "wind_intensity": 10.0,
+    "sun_azimuth_angle": 300.0,
+    "sun_altitude_angle": 45.0,
+    "fog_density": 2.0,
+    "fog_distance": 0.75,
+    "fog_falloff": 0.10000000149011612,
+    "wetness": 0.0,
+    "scattering_intensity": 1.0,
+    "mie_scattering_scale": 0.029999999329447746,
+    "rayleigh_scattering_scale": 0.03310000151395798,
+    "dust_storm": 0.0
+  },
+  "world_settings_before_capture": {
+    "synchronous_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10
+  }
+}

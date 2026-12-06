@@ -1,0 +1,1995 @@
+{
+  "status": "INVALID",
+  "execution_state": "FINISHED",
+  "started_utc": "2026-12-01T09:09:52.599352+00:00",
+  "carla_version_required": "0.9.16",
+  "map_required": "Town10HD_Opt",
+  "configurations": {
+    "A": {
+      "status": "INVALID",
+      "fixed_delta_seconds": 0.05,
+      "sensor_tick_seconds": 0.0,
+      "preflight_status": "INVALID",
+      "analysis_file": "config_A/analysis/analysis.json"
+    },
+    "B": {
+      "status": "INVALID",
+      "fixed_delta_seconds": 0.1,
+      "sensor_tick_seconds": 0.0,
+      "preflight_status": "INVALID",
+      "analysis_file": "config_B/analysis/analysis.json"
+    }
+  },
+  "errors": [],
+  "cleanup_errors": [],
+  "limitations": [
+    "Temporal units and vector interval are experimental hypotheses, not assumed conversions.",
+    "The advertisement target plane is assumed to be the local Y-Z face with local +X toward the camera.",
+    "CARLA's first-frame velocity-buffer initialization is not specified by this diagnostic."
+  ],
+  "environment": {
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "map_name": "Town10HD_Opt",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "original_world_settings": {
+    "synchronous_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10
+  },
+  "original_weather": {
+    "cloudiness": 20.0,
+    "precipitation": 0.0,
+    "precipitation_deposits": 0.0,
+    "wind_intensity": 10.0,
+    "sun_azimuth_angle": 300.0,
+    "sun_altitude_angle": 45.0,
+    "fog_density": 2.0,
+    "fog_distance": 0.75,
+    "wetness": 0.0
+  },
+  "temporal_basis_assessment": {
+    "label": "UNRESOLVED",
+    "reason": "Preflight-only mode does not collect steady-motion evidence"
+  },
+  "configuration_summaries": [
+    {
+      "configuration": "A",
+      "status": "INVALID",
+      "fixed_delta_seconds": 0.05,
+      "frame_count": 0,
+      "preflight": {
+        "passed": false,
+        "status": "INVALID",
+        "checks": {
+          "target_stationary_during_still_frames": true,
+          "target_visible": true,
+          "visible_target_area": false,
+          "sufficient_landmarks": false,
+          "tracking_success_ratio": false,
+          "rgb_matches_commanded_displacement": {
+            "valid": false,
+            "reason": "missing measured or reference displacement",
+            "relative_error": null,
+            "absolute_error_px": null,
+            "direction_cosine": null
+          },
+          "rgb_matches_geometric_displacement": {
+            "valid": false,
+            "reason": "missing measured or reference displacement",
+            "relative_error": null,
+            "absolute_error_px": null,
+            "direction_cosine": null
+          }
+        },
+        "failed_checks": [
+          "visible_target_area",
+          "sufficient_landmarks",
+          "tracking_success_ratio",
+          "rgb_matches_commanded_displacement",
+          "rgb_matches_geometric_displacement"
+        ],
+        "visible_target_bbox_xywh": [
+          635,
+          282,
+          17,
+          79
+        ],
+        "visible_target_bbox_area_px": 1343,
+        "visible_target_bbox_area_fraction": 0.0014572482638888888,
+        "visible_target_changed_pixel_count": 1204,
+        "source_landmark_count": 6,
+        "tracked_landmark_count": 0,
+        "tracking_success_ratio": 0.0,
+        "measured_rgb_displacement_px": null,
+        "commanded_displacement_px": [
+          6.40000050853655,
+          0.0
+        ],
+        "geometric_displacement_px": [
+          6.399926597629928,
+          5.017719047373248e-06
+        ],
+        "fixed_delta_seconds": 0.05,
+        "sensor_tick_seconds": 0.0,
+        "target_speed_mps": 2.0,
+        "commanded_lateral_displacement_m": 0.2,
+        "still_frame_ids": [
+          875075,
+          875076,
+          875077
+        ],
+        "motion_frame_ids": [
+          875078,
+          875079
+        ],
+        "frame_count": 5,
+        "camera_to_world_matrix_reference": [
+          [
+            0.9999961256980896,
+            -0.002778524998575449,
+            -0.0,
+            -63.14484786987305
+          ],
+          [
+            0.002778524998575449,
+            0.9999961256980896,
+            0.0,
+            24.475177764892578
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "landmark_measurements": {
+          "valid": false,
+          "landmark_count": 6,
+          "source_landmark_count": 6,
+          "tracked_landmark_count": 0,
+          "tracking_success_ratio": 0.0,
+          "median_displacement_px": null,
+          "reason": "too_few_source_landmarks"
+        },
+        "target_source_polygon_px": [
+          [
+            644.6584474057103,
+            360.0
+          ],
+          [
+            635.3415721573649,
+            360.0
+          ],
+          [
+            635.3415721573649,
+            281.828980996977
+          ],
+          [
+            644.6584474057103,
+            281.8289808234306
+          ]
+        ],
+        "target_destination_polygon_px": [
+          [
+            651.0583734124034,
+            360.0
+          ],
+          [
+            641.7414993459314,
+            360.0
+          ],
+          [
+            641.7414993459314,
+            281.82899103241516
+          ],
+          [
+            651.0583734124034,
+            281.82899085886874
+          ]
+        ],
+        "verified_visible_mask_file": "preflight\\verified_visible_mask.npy",
+        "verified_reference_polygon_file": "preflight\\verified_reference_polygon.npy",
+        "visibility_overlay_file": "preflight\\preflight_visibility_overlay.png",
+        "sample_rows": [
+          {
+            "frame_id": 875075,
+            "timestamp": 9041.377062045038,
+            "phase": "preflight_still",
+            "target_transform": {
+              "location": {
+                "x": -42.3707160949707,
+                "y": 24.532899856567383,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.3707160949707
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.532899856567383
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000001_frame_00875075.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875075.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000001_frame_00875075.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.0,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.05,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875076,
+            "timestamp": 9041.427062045783,
+            "phase": "preflight_still",
+            "target_transform": {
+              "location": {
+                "x": -42.3707160949707,
+                "y": 24.532899856567383,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.3707160949707
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.532899856567383
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000002_frame_00875076.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875076.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000002_frame_00875076.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.0,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.05,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875077,
+            "timestamp": 9041.477062046528,
+            "phase": "preflight_still",
+            "target_transform": {
+              "location": {
+                "x": -42.3707160949707,
+                "y": 24.532899856567383,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.3707160949707
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.532899856567383
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000003_frame_00875077.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875077.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000003_frame_00875077.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.0,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.05,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875078,
+            "timestamp": 9041.527062047273,
+            "phase": "preflight_move",
+            "target_transform": {
+              "location": {
+                "x": -42.370994567871094,
+                "y": 24.63290023803711,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.370994567871094
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.63290023803711
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000004_frame_00875078.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875078.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000004_frame_00875078.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.1,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.05,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875079,
+            "timestamp": 9041.577062048018,
+            "phase": "preflight_move",
+            "target_transform": {
+              "location": {
+                "x": -42.37126922607422,
+                "y": 24.73289680480957,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.37126922607422
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.73289680480957
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000005_frame_00875079.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875079.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000005_frame_00875079.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.2,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.05,
+            "sensor_tick_seconds": 0.0
+          }
+        ],
+        "last_world_timestamp": 9041.677062049508,
+        "synchronization_log_file": "sync_diagnostics.jsonl",
+        "synchronization_summary_file": "sync_diagnostics.json"
+      },
+      "temporal_basis_assessment": {
+        "label": "UNRESOLVED",
+        "reason": "Visual preflight failed; optical-flow units were not assessed"
+      },
+      "flow_frame_comparisons": []
+    },
+    {
+      "configuration": "B",
+      "status": "INVALID",
+      "fixed_delta_seconds": 0.1,
+      "frame_count": 0,
+      "preflight": {
+        "passed": false,
+        "status": "INVALID",
+        "checks": {
+          "target_stationary_during_still_frames": true,
+          "target_visible": true,
+          "visible_target_area": false,
+          "sufficient_landmarks": false,
+          "tracking_success_ratio": false,
+          "rgb_matches_commanded_displacement": {
+            "valid": false,
+            "reason": "missing measured or reference displacement",
+            "relative_error": null,
+            "absolute_error_px": null,
+            "direction_cosine": null
+          },
+          "rgb_matches_geometric_displacement": {
+            "valid": false,
+            "reason": "missing measured or reference displacement",
+            "relative_error": null,
+            "absolute_error_px": null,
+            "direction_cosine": null
+          }
+        },
+        "failed_checks": [
+          "visible_target_area",
+          "sufficient_landmarks",
+          "tracking_success_ratio",
+          "rgb_matches_commanded_displacement",
+          "rgb_matches_geometric_displacement"
+        ],
+        "visible_target_bbox_xywh": [
+          635,
+          282,
+          23,
+          79
+        ],
+        "visible_target_bbox_area_px": 1817,
+        "visible_target_bbox_area_fraction": 0.0019715711805555554,
+        "visible_target_changed_pixel_count": 1568,
+        "source_landmark_count": 7,
+        "tracked_landmark_count": 0,
+        "tracking_success_ratio": 0.0,
+        "measured_rgb_displacement_px": null,
+        "commanded_displacement_px": [
+          12.800001017073214,
+          0.0
+        ],
+        "geometric_displacement_px": [
+          12.799976395647604,
+          2.601211861019692e-06
+        ],
+        "fixed_delta_seconds": 0.1,
+        "sensor_tick_seconds": 0.0,
+        "target_speed_mps": 2.0,
+        "commanded_lateral_displacement_m": 0.4,
+        "still_frame_ids": [
+          875086,
+          875087,
+          875088
+        ],
+        "motion_frame_ids": [
+          875089,
+          875090
+        ],
+        "frame_count": 5,
+        "camera_to_world_matrix_reference": [
+          [
+            0.9999961256980896,
+            -0.002778524998575449,
+            -0.0,
+            -63.14484786987305
+          ],
+          [
+            0.002778524998575449,
+            0.9999961256980896,
+            0.0,
+            24.475177764892578
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "landmark_measurements": {
+          "valid": false,
+          "landmark_count": 7,
+          "source_landmark_count": 7,
+          "tracked_landmark_count": 0,
+          "tracking_success_ratio": 0.0,
+          "median_displacement_px": null,
+          "reason": "too_few_source_landmarks"
+        },
+        "target_source_polygon_px": [
+          [
+            644.6584474057103,
+            360.0
+          ],
+          [
+            635.3415721573649,
+            360.0
+          ],
+          [
+            635.3415721573649,
+            281.828980996977
+          ],
+          [
+            644.6584474057103,
+            281.8289808234306
+          ]
+        ],
+        "target_destination_polygon_px": [
+          [
+            657.4584235055389,
+            360.0
+          ],
+          [
+            648.1415488488313,
+            360.0
+          ],
+          [
+            648.1415488488313,
+            281.8289861994007
+          ],
+          [
+            657.4584235055389,
+            281.82898602585425
+          ]
+        ],
+        "verified_visible_mask_file": "preflight\\verified_visible_mask.npy",
+        "verified_reference_polygon_file": "preflight\\verified_reference_polygon.npy",
+        "visibility_overlay_file": "preflight\\preflight_visibility_overlay.png",
+        "sample_rows": [
+          {
+            "frame_id": 875086,
+            "timestamp": 9042.127062056214,
+            "phase": "preflight_still",
+            "target_transform": {
+              "location": {
+                "x": -42.3707160949707,
+                "y": 24.532899856567383,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.3707160949707
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.532899856567383
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000001_frame_00875086.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875086.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000001_frame_00875086.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.0,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.1,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875087,
+            "timestamp": 9042.227062057704,
+            "phase": "preflight_still",
+            "target_transform": {
+              "location": {
+                "x": -42.3707160949707,
+                "y": 24.532899856567383,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.3707160949707
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.532899856567383
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000002_frame_00875087.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875087.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000002_frame_00875087.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.0,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.1,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875088,
+            "timestamp": 9042.327062059194,
+            "phase": "preflight_still",
+            "target_transform": {
+              "location": {
+                "x": -42.3707160949707,
+                "y": 24.532899856567383,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.3707160949707
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.532899856567383
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000003_frame_00875088.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875088.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000003_frame_00875088.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.0,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.1,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875089,
+            "timestamp": 9042.427062060684,
+            "phase": "preflight_move",
+            "target_transform": {
+              "location": {
+                "x": -42.37126922607422,
+                "y": 24.73289680480957,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.37126922607422
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.73289680480957
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000004_frame_00875089.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875089.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000004_frame_00875089.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.2,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.1,
+            "sensor_tick_seconds": 0.0
+          },
+          {
+            "frame_id": 875090,
+            "timestamp": 9042.527062062174,
+            "phase": "preflight_move",
+            "target_transform": {
+              "location": {
+                "x": -42.371826171875,
+                "y": 24.932897567749023,
+                "z": 2.0
+              },
+              "rotation_degrees": {
+                "pitch": 0.0,
+                "yaw": -179.84078979492188,
+                "roll": 0.0
+              }
+            },
+            "camera_transforms": {
+              "rgb": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              },
+              "optical_flow": {
+                "location": {
+                  "x": -63.14484786987305,
+                  "y": 24.475177764892578,
+                  "z": 2.0
+                },
+                "rotation_degrees": {
+                  "pitch": 0.0,
+                  "yaw": 0.15919795632362366,
+                  "roll": 0.0
+                }
+              }
+            },
+            "target_to_world_matrix": [
+              [
+                -0.9999961256980896,
+                0.0027786775026470423,
+                0.0,
+                -42.371826171875
+              ],
+              [
+                -0.0027786775026470423,
+                -0.9999961256980896,
+                0.0,
+                24.932897567749023
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0,
+                2.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "camera_to_world_matrices": {
+              "rgb": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "optical_flow": [
+                [
+                  0.9999961256980896,
+                  -0.002778524998575449,
+                  -0.0,
+                  -63.14484786987305
+                ],
+                [
+                  0.002778524998575449,
+                  0.9999961256980896,
+                  0.0,
+                  24.475177764892578
+                ],
+                [
+                  0.0,
+                  -0.0,
+                  1.0,
+                  2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "files": {
+              "rgb_bgra_raw": "..\\callback_raw\\rgb\\callback_000005_frame_00875090.bgra",
+              "rgb_png": "rgb\\preflight_frame_00875090.png",
+              "optical_flow_float32_raw": "..\\callback_raw\\flow\\callback_000005_frame_00875090.f32"
+            },
+            "raw_byte_counts": {
+              "rgb_bgra": 3686400,
+              "optical_flow": 7372800
+            },
+            "target_lateral_offset_command_m": 0.4,
+            "target_plane_corners_local": [
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                0.0
+              ],
+              [
+                0.7742138504981995,
+                0.14557616412639618,
+                2.4428441524505615
+              ],
+              [
+                0.7742138504981995,
+                -0.14557616412639618,
+                2.4428441524505615
+              ]
+            ],
+            "target_plane_center_local": [
+              0.7742138504981995,
+              0.0,
+              1.2214220762252808
+            ],
+            "fixed_delta_seconds": 0.1,
+            "sensor_tick_seconds": 0.0
+          }
+        ],
+        "last_world_timestamp": 9042.727062065154,
+        "synchronization_log_file": "sync_diagnostics.jsonl",
+        "synchronization_summary_file": "sync_diagnostics.json"
+      },
+      "temporal_basis_assessment": {
+        "label": "UNRESOLVED",
+        "reason": "Visual preflight failed; optical-flow units were not assessed"
+      },
+      "flow_frame_comparisons": []
+    }
+  ],
+  "finished_utc": "2026-12-01T09:09:59.816620+00:00"
+}

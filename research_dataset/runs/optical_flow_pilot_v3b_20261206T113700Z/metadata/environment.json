@@ -1,0 +1,11 @@
+{
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "connection_attempt": {
+    "host": "127.0.0.1",
+    "port": 2000
+  },
+  "required_carla_version": "0.9.16",
+  "required_map": "Town10HD_Opt",
+  "connection_verified": false
+}

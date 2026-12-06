@@ -1,0 +1,48 @@
+{
+  "status": "INCOMPLETE",
+  "execution_state": "FINISHED",
+  "started_utc": "2026-12-01T08:40:59.803291+00:00",
+  "carla_version_required": "0.9.16",
+  "map_required": "Town10HD_Opt",
+  "configurations": {
+    "A": {
+      "status": "INCOMPLETE",
+      "fixed_delta_seconds": 0.05,
+      "error": "DiagnosticError: Sensor synchronization failed: {\"additional_received_frame_ids\": {\"flow\": [], \"rgb\": [699283]}, \"all_expected_frame_ids\": [699278, 699279, 699280, 699281, 699282], \"callback_errors\": [], \"callback_flush_ticks\": 2, \"duplicate_expected_frame_ids\": {\"flow\": [], \"rgb\": []}, \"elapsed_wait_seconds\": 0.09399999999732245, \"expected_frame_ids\": [699278, 699279, 699280, 699281, 699282], \"latest_received\": {\"flow\": {\"callback_monotonic\": 97869.468, \"callback_sequence\": 4, \"callback_timestamp_utc\": \"2026-12-01T08:41:04.657316+00:00\", \"frame_id\": 699282, \"measurement_timestamp\": 7312.740639038384}, \"rgb\": {\"callback_monotonic\": 97869.484, \"callback_sequence\": 5, \"callback_timestamp_utc\": \"2026-12-01T08:41:04.669726+00:00\", \"frame_id\": 699283, \"measurement_timestamp\": 7312.790639039129}}, \"latest_world_frame\": 699284, \"latest_world_timestamp\": 7312.840639039874, \"missing_frame_ids\": {\"flow\": [699279], \"rgb\": [699279]}, \"out_of_order_callbacks\": [], \"pending_frame_ids\": {\"flow\": [699278, 699280, 699281, 699282], \"rgb\": [699278, 699280, 699281, 699282, 699283]}, \"queue_lengths\": {\"flow\": 0, \"rgb\": 0}, \"sensor_alive\": {\"flow\": true, \"rgb\": true}, \"world_tick_count\": 7}"
+    }
+  },
+  "errors": [
+    "DiagnosticError: Sensor synchronization failed: {\"additional_received_frame_ids\": {\"flow\": [], \"rgb\": [699283]}, \"all_expected_frame_ids\": [699278, 699279, 699280, 699281, 699282], \"callback_errors\": [], \"callback_flush_ticks\": 2, \"duplicate_expected_frame_ids\": {\"flow\": [], \"rgb\": []}, \"elapsed_wait_seconds\": 0.09399999999732245, \"expected_frame_ids\": [699278, 699279, 699280, 699281, 699282], \"latest_received\": {\"flow\": {\"callback_monotonic\": 97869.468, \"callback_sequence\": 4, \"callback_timestamp_utc\": \"2026-12-01T08:41:04.657316+00:00\", \"frame_id\": 699282, \"measurement_timestamp\": 7312.740639038384}, \"rgb\": {\"callback_monotonic\": 97869.484, \"callback_sequence\": 5, \"callback_timestamp_utc\": \"2026-12-01T08:41:04.669726+00:00\", \"frame_id\": 699283, \"measurement_timestamp\": 7312.790639039129}}, \"latest_world_frame\": 699284, \"latest_world_timestamp\": 7312.840639039874, \"missing_frame_ids\": {\"flow\": [699279], \"rgb\": [699279]}, \"out_of_order_callbacks\": [], \"pending_frame_ids\": {\"flow\": [699278, 699280, 699281, 699282], \"rgb\": [699278, 699280, 699281, 699282, 699283]}, \"queue_lengths\": {\"flow\": 0, \"rgb\": 0}, \"sensor_alive\": {\"flow\": true, \"rgb\": true}, \"world_tick_count\": 7}"
+  ],
+  "cleanup_errors": [],
+  "limitations": [
+    "Temporal units and vector interval are experimental hypotheses, not assumed conversions.",
+    "The advertisement target plane is assumed to be the local Y-Z face with local +X toward the camera.",
+    "CARLA's first-frame velocity-buffer initialization is not specified by this diagnostic."
+  ],
+  "environment": {
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "map_name": "Town10HD_Opt",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "original_world_settings": {
+    "synchronous_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10
+  },
+  "original_weather": {
+    "cloudiness": 20.0,
+    "precipitation": 0.0,
+    "precipitation_deposits": 0.0,
+    "wind_intensity": 10.0,
+    "sun_azimuth_angle": 300.0,
+    "sun_altitude_angle": 45.0,
+    "fog_density": 2.0,
+    "fog_distance": 0.75,
+    "wetness": 0.0
+  },
+  "finished_utc": "2026-12-01T08:41:04.749586+00:00"
+}

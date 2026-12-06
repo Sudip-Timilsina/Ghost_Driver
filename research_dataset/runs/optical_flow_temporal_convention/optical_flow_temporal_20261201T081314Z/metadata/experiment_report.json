@@ -1,0 +1,48 @@
+{
+  "status": "INCOMPLETE",
+  "execution_state": "FINISHED",
+  "started_utc": "2026-12-01T08:13:14.716321+00:00",
+  "carla_version_required": "0.9.16",
+  "map_required": "Town10HD_Opt",
+  "configurations": {
+    "A": {
+      "status": "INCOMPLETE",
+      "fixed_delta_seconds": 0.05,
+      "error": "TimeoutError: Timed out waiting for rgb measurement at frame 544286"
+    }
+  },
+  "errors": [
+    "TimeoutError: Timed out waiting for rgb measurement at frame 544286"
+  ],
+  "cleanup_errors": [],
+  "limitations": [
+    "Temporal units and vector interval are experimental hypotheses, not assumed conversions.",
+    "The advertisement target plane is assumed to be the local Y-Z face with local +X toward the camera.",
+    "CARLA's first-frame velocity-buffer initialization is not specified by this diagnostic."
+  ],
+  "environment": {
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "map_name": "Town10HD_Opt",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "original_world_settings": {
+    "synchronous_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10
+  },
+  "original_weather": {
+    "cloudiness": 20.0,
+    "precipitation": 0.0,
+    "precipitation_deposits": 0.0,
+    "wind_intensity": 10.0,
+    "sun_azimuth_angle": 300.0,
+    "sun_altitude_angle": 45.0,
+    "fog_density": 2.0,
+    "fog_distance": 0.75,
+    "wetness": 0.0
+  },
+  "finished_utc": "2026-12-01T08:13:31.383844+00:00"
+}
