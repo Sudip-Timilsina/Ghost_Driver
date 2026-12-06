@@ -50,8 +50,7 @@ SENSOR_MOUNT = {"x": 1.5, "y": 0.0, "z": 1.4, "pitch": 0.0, "yaw": 0.0, "roll": 
 FLOW_COMPONENT_LIMIT = 2.0
 CALLBACK_DIAGNOSTIC_HISTORY_LIMIT = 20
 CALLBACK_QUEUE_DIAGNOSTIC_LIMIT = 100
-SENSOR_FRAME_TRACE_WINDOW_FRAMES = 5
-SENSOR_FRAME_TRACE_MAX_EVENTS = 128
+SENSOR_FRAME_TRACE_MAX_EVENTS = 512
 DEFAULT_OUTPUT_DIR = (
     Path(__file__).resolve().parents[1]
     / "runs"
@@ -151,18 +150,14 @@ class SensorCallbackDiagnostics:
 
 
 class SensorFrameTrace:
-    """Keep a bounded trace for a small frame window at capture startup."""
+    """Keep a bounded rolling trace of recent sensor and world events."""
 
     def __init__(
         self,
-        window_frames: int = SENSOR_FRAME_TRACE_WINDOW_FRAMES,
         event_limit: int = SENSOR_FRAME_TRACE_MAX_EVENTS,
     ) -> None:
-        if window_frames < 1:
-            raise ValueError("Sensor frame trace window must be positive")
         if event_limit < 1:
             raise ValueError("Sensor frame trace event limit must be positive")
-        self._window_frames = window_frames
         self._event_limit = event_limit
         self._lock = threading.Lock()
         self._first_frame_id: int | None = None
@@ -174,38 +169,44 @@ class SensorFrameTrace:
         first_frame = _validated_frame_id(first_frame_id)
         with self._lock:
             self._first_frame_id = first_frame
-            self._last_frame_id = first_frame + self._window_frames - 1
+            self._last_frame_id = None
 
     def record(
         self,
         sensor_name: str,
         frame_id: int | None,
         event: str,
-        window_frame_id: int | None = None,
+        expected_frame_id: int | None = None,
+        simulation_timestamp: float | None = None,
+        tick_frame_id: int | None = None,
     ) -> None:
-        filter_frame_id = frame_id if frame_id is not None else window_frame_id
-        if filter_frame_id is None:
-            return
-        with self._lock:
-            if (
-                self._first_frame_id is None
-                or self._last_frame_id is None
-                or not (
-                    self._first_frame_id
-                    <= filter_frame_id
-                    <= self._last_frame_id
-                )
+        if simulation_timestamp is not None:
+            try:
+                simulation_timestamp = float(simulation_timestamp)
+            except (TypeError, ValueError, OverflowError):
+                simulation_timestamp = None
+            if simulation_timestamp is not None and not math.isfinite(
+                simulation_timestamp
             ):
-                return
-            self._events.append(
-                {
-                    "sensor": sensor_name,
-                    "frame_id": frame_id,
-                    "event": event,
-                    "monotonic_timestamp": time.monotonic(),
-                }
-            )
+                simulation_timestamp = None
+        with self._lock:
+            trace_event: dict[str, Any] = {
+                "sensor": sensor_name,
+                "frame_id": frame_id,
+                "event": event,
+                "simulation_timestamp": simulation_timestamp,
+                "monotonic_timestamp": time.monotonic(),
+            }
+            if expected_frame_id is not None:
+                trace_event["expected_frame_id"] = expected_frame_id
+            if tick_frame_id is not None:
+                trace_event["tick_frame_id"] = tick_frame_id
+            self._events.append(trace_event)
             self._event_count += 1
+            if frame_id is not None and (
+                self._last_frame_id is None or frame_id > self._last_frame_id
+            ):
+                self._last_frame_id = frame_id
 
     def snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -219,6 +220,14 @@ class SensorFrameTrace:
             }
 
 
+def _measurement_timestamp_or_none(measurement: Any) -> float | None:
+    try:
+        timestamp = float(measurement.timestamp)
+    except (AttributeError, TypeError, ValueError, OverflowError):
+        return None
+    return timestamp if math.isfinite(timestamp) else None
+
+
 def _sensor_queue_callback(
     sensor_name: str,
     sensor_queue: queue.Queue[Any],
@@ -229,16 +238,70 @@ def _sensor_queue_callback(
 
     def enqueue(measurement: Any) -> None:
         frame_id = _measurement_frame_id_or_none(measurement)
+        simulation_timestamp = _measurement_timestamp_or_none(measurement)
         if frame_trace is not None:
-            frame_trace.record(sensor_name, frame_id, "callback_entry")
+            frame_trace.record(
+                sensor_name,
+                frame_id,
+                "callback_entry",
+                simulation_timestamp=simulation_timestamp,
+            )
         diagnostics.record(sensor_name, measurement)
         if frame_trace is not None:
-            frame_trace.record(sensor_name, frame_id, "before_queue_put")
+            frame_trace.record(
+                sensor_name,
+                frame_id,
+                "before_queue_put",
+                simulation_timestamp=simulation_timestamp,
+            )
         sensor_queue.put(measurement)
         if frame_trace is not None:
-            frame_trace.record(sensor_name, frame_id, "after_queue_put")
+            frame_trace.record(
+                sensor_name,
+                frame_id,
+                "after_queue_put",
+                simulation_timestamp=simulation_timestamp,
+            )
 
     return enqueue
+
+
+def _listen_to_sensor(
+    sensor_name: str,
+    sensor: Any,
+    callback: Callable[[Any], None],
+    listener_outcomes: dict[str, dict[str, Any]],
+    frame_trace: SensorFrameTrace,
+    set_current_carla_call: Callable[[str | None], None] | None = None,
+) -> None:
+    """Record local listen-call completion; it does not verify server publication."""
+    stage = f"sensor[{sensor_name}].listen"
+    outcome: dict[str, Any] = {
+        "invoked": True,
+        "invoked_monotonic_timestamp": time.monotonic(),
+        "returned_without_exception": False,
+        "raised_exception": None,
+    }
+    listener_outcomes[sensor_name] = outcome
+    frame_trace.record(sensor_name, None, "listen_invoked")
+    try:
+        _call_carla(
+            stage,
+            lambda: sensor.listen(callback),
+            set_current_carla_call,
+        )
+    except Exception as exc:
+        outcome["completed_monotonic_timestamp"] = time.monotonic()
+        outcome["raised_exception"] = {
+            "type": type(exc).__name__,
+            "message": str(exc),
+        }
+        frame_trace.record(sensor_name, None, "listen_raised")
+        raise
+
+    outcome["completed_monotonic_timestamp"] = time.monotonic()
+    outcome["returned_without_exception"] = True
+    frame_trace.record(sensor_name, None, "listen_returned")
 
 
 def _queued_frame_id_snapshot(
@@ -425,15 +488,21 @@ def _drain_sensor_queues(
                     sensor_name,
                     None,
                     "queue_get_attempt",
-                    window_frame_id=trace_frame_id,
+                    expected_frame_id=trace_frame_id,
                 )
             try:
                 measurement = sensor_queue.get_nowait()
             except queue.Empty:
                 break
             measurement_frame = _measurement_frame_id_or_none(measurement)
+            simulation_timestamp = _measurement_timestamp_or_none(measurement)
             if frame_trace is not None:
-                frame_trace.record(sensor_name, measurement_frame, "after_queue_get")
+                frame_trace.record(
+                    sensor_name,
+                    measurement_frame,
+                    "after_queue_get",
+                    simulation_timestamp=simulation_timestamp,
+                )
             try:
                 measurement_frame = _validated_frame_id(measurement.frame)
             except (AttributeError, TypeError, ValueError, OverflowError) as exc:
@@ -455,6 +524,7 @@ def _drain_sensor_queues(
                     sensor_name,
                     measurement_frame,
                     "after_frame_map_insert",
+                    simulation_timestamp=simulation_timestamp,
                 )
 
 
@@ -985,6 +1055,7 @@ def collect_experiment(config: ExperimentConfig) -> dict[str, Any]:
     interrupted = False
     callback_diagnostics = SensorCallbackDiagnostics(tuple(SENSOR_BLUEPRINTS))
     sensor_frame_trace = SensorFrameTrace()
+    listener_outcomes: dict[str, dict[str, Any]] = {}
     lag_failure_diagnostics: dict[str, Any] | None = None
     current_carla_call: str | None = None
     cleanup_failure_diagnostics: list[dict[str, str]] = []
@@ -1216,16 +1287,17 @@ def collect_experiment(config: ExperimentConfig) -> dict[str, Any]:
             owned_actors.append(sensor)
             queues[sensor_name] = queue.Queue()
             measurement_maps[sensor_name] = {}
-            _call_carla(
-                f"sensor[{sensor_name}].listen",
-                lambda: sensor.listen(
-                    _sensor_queue_callback(
-                        sensor_name,
-                        queues[sensor_name],
-                        callback_diagnostics,
-                        sensor_frame_trace,
-                    )
+            _listen_to_sensor(
+                sensor_name,
+                sensor,
+                _sensor_queue_callback(
+                    sensor_name,
+                    queues[sensor_name],
+                    callback_diagnostics,
+                    sensor_frame_trace,
                 ),
+                listener_outcomes,
+                sensor_frame_trace,
                 set_current_carla_call,
             )
 
@@ -1261,16 +1333,25 @@ def collect_experiment(config: ExperimentConfig) -> dict[str, Any]:
                         set_current_carla_call,
                     )
                 )
+                sensor_frame_trace.record("world", tick_frame, "world_tick")
                 snapshot = _call_carla(
                     "capture.world.get_snapshot",
                     world.get_snapshot,
                     set_current_carla_call,
                 )
-                if int(snapshot.frame) != tick_frame:
+                snapshot_frame_id = int(snapshot.frame)
+                timestamp = float(snapshot.timestamp.elapsed_seconds)
+                sensor_frame_trace.record(
+                    "world",
+                    snapshot_frame_id,
+                    "world_snapshot",
+                    simulation_timestamp=timestamp,
+                    tick_frame_id=tick_frame,
+                )
+                if snapshot_frame_id != tick_frame:
                     raise FrameSynchronizationError(
                         f"World tick returned {tick_frame}; snapshot is {snapshot.frame}"
                     )
-                timestamp = float(snapshot.timestamp.elapsed_seconds)
                 if not math.isfinite(timestamp):
                     raise ValueError("World snapshot timestamp is non-finite")
                 speed = _speed_mps(
@@ -1481,6 +1562,12 @@ def collect_experiment(config: ExperimentConfig) -> dict[str, Any]:
                             for name in SENSOR_BLUEPRINTS
                             if next_expected_frame not in measurement_maps[name]
                         ]
+                        sensor_frame_trace.record(
+                            "world",
+                            next_expected_frame,
+                            "missing_frame_timeout",
+                            tick_frame_id=tick_frame,
+                        )
                         raise TimeoutError(
                             f"Timed out waiting for frame {next_expected_frame}; "
                             f"missing {missing}"
@@ -1498,6 +1585,12 @@ def collect_experiment(config: ExperimentConfig) -> dict[str, Any]:
                             missing,
                             queues,
                             measurement_maps,
+                        )
+                        sensor_frame_trace.record(
+                            "world",
+                            next_expected_frame,
+                            "missing_frame_lag",
+                            tick_frame_id=tick_frame,
                         )
                         raise FrameSynchronizationError(
                             f"Frame {next_expected_frame} is missing after {lag} "
@@ -1570,6 +1663,11 @@ def collect_experiment(config: ExperimentConfig) -> dict[str, Any]:
         report["callback_diagnostics"] = {
             "by_sensor": callback_diagnostics.snapshot(),
             "lag_failure": lag_failure_diagnostics,
+            "listener_outcomes": listener_outcomes,
+            "listener_outcomes_note": (
+                "A listen() return records local API-call completion only; "
+                "it does not verify server publication."
+            ),
         }
         report["sensor_frame_trace"] = sensor_frame_trace.snapshot()
         if cleanup_failure_diagnostics:

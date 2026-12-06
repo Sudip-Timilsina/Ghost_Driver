@@ -22,6 +22,7 @@ from research_dataset.tools.optical_flow_pilot_v3b import (
     _drain_sensor_queues,
     _initial_run_report,
     _lag_failure_diagnostics,
+    _listen_to_sensor,
     _persist_final_outputs,
     _sensor_queue_callback,
     _validate_complete_frame_sequence,
@@ -165,19 +166,23 @@ class SynchronizationTests(unittest.TestCase):
             with self.subTest(frame=frame):
                 sensor_queue: queue.Queue[SimpleNamespace] = queue.Queue()
                 sensor_queue.put(self._measurement(frame, 0.5))
+                trace = SensorFrameTrace()
                 with self.assertRaisesRegex(FrameSynchronizationError, "Unexpected"):
                     _drain_sensor_queues(
                         {"rgb": sensor_queue},
                         {"rgb": {}},
                         10,
                         11,
+                        trace,
+                        10,
                     )
 
         sensor_queue = queue.Queue()
         sensor_queue.put(self._measurement(10, 0.5))
         maps = {"rgb": {10: self._measurement(10, 0.5)}}
+        trace = SensorFrameTrace()
         with self.assertRaisesRegex(FrameSynchronizationError, "Duplicate"):
-            _drain_sensor_queues({"rgb": sensor_queue}, maps, 10, 11)
+            _drain_sensor_queues({"rgb": sensor_queue}, maps, 10, 11, trace, 10)
 
     def test_callback_diagnostics_count_and_bound_recent_frame_history(self) -> None:
         diagnostics = SensorCallbackDiagnostics(("rgb",), history_limit=2)
@@ -201,7 +206,7 @@ class SynchronizationTests(unittest.TestCase):
         self.assertIs(sensor_queue.get_nowait(), measurements[0])
 
     def test_sensor_frame_trace_records_callback_and_queue_order(self) -> None:
-        trace = SensorFrameTrace(window_frames=2, event_limit=16)
+        trace = SensorFrameTrace(event_limit=16)
         trace.configure(10)
         sensor_queue: queue.Queue[SimpleNamespace] = queue.Queue()
         diagnostics = SensorCallbackDiagnostics(("rgb",))
@@ -265,7 +270,7 @@ class SynchronizationTests(unittest.TestCase):
                 return self.measurements.pop(0)
 
         sensor_queue: Any = GetOnlyQueue()
-        trace = SensorFrameTrace(window_frames=2, event_limit=8)
+        trace = SensorFrameTrace(event_limit=8)
         trace.configure(10)
         measurement_maps: dict[str, dict[int, SimpleNamespace]] = {"rgb": {}}
         _drain_sensor_queues(
@@ -290,21 +295,138 @@ class SynchronizationTests(unittest.TestCase):
         )
         self.assertEqual(set(measurement_maps["rgb"]), {10})
 
-    def test_sensor_frame_trace_bounds_frame_window_and_event_storage(self) -> None:
-        trace = SensorFrameTrace(window_frames=2, event_limit=3)
+    def test_sensor_frame_trace_is_rolling_and_retains_failure_context(self) -> None:
+        trace = SensorFrameTrace(event_limit=5)
         trace.configure(10)
-        for frame_id in (9, 10, 10, 11, 11, 12):
-            trace.record("rgb", frame_id, "callback_entry")
+        trace.record("rgb", 1, "old_event", simulation_timestamp=0.05)
+        trace.record("rgb", 10, "callback_entry", simulation_timestamp=0.5)
+        trace.record("rgb", 12, "callback_entry", simulation_timestamp=0.6)
+        trace.record("world", 20, "world_tick")
+        trace.record(
+            "world",
+            20,
+            "world_snapshot",
+            simulation_timestamp=1.0,
+            tick_frame_id=20,
+        )
+        trace.record(
+            "world",
+            11,
+            "missing_frame_lag",
+            tick_frame_id=20,
+        )
 
+        # The report takes this snapshot after failure; the bounded tail still
+        # contains events on both sides of the missing frame and its marker.
         snapshot = trace.snapshot()
         self.assertEqual(snapshot["first_frame_id"], 10)
-        self.assertEqual(snapshot["last_frame_id"], 11)
-        self.assertEqual(snapshot["event_count"], 4)
+        self.assertEqual(snapshot["last_frame_id"], 20)
+        self.assertEqual(snapshot["event_count"], 6)
         self.assertEqual(snapshot["dropped_event_count"], 1)
-        self.assertEqual(len(snapshot["events"]), 3)
-        self.assertTrue(
-            all(10 <= event["frame_id"] <= 11 for event in snapshot["events"])
+        self.assertEqual(len(snapshot["events"]), 5)
+        self.assertEqual(
+            [event["event"] for event in snapshot["events"]],
+            [
+                "callback_entry",
+                "callback_entry",
+                "world_tick",
+                "world_snapshot",
+                "missing_frame_lag",
+            ],
         )
+        self.assertEqual(snapshot["events"][0]["frame_id"], 10)
+        self.assertEqual(snapshot["events"][0]["simulation_timestamp"], 0.5)
+        self.assertEqual(snapshot["events"][-1]["frame_id"], 11)
+        self.assertEqual(snapshot["events"][-1]["tick_frame_id"], 20)
+
+    def test_tick_snapshot_trace_keeps_frame_timestamp_and_observation_fields(self) -> None:
+        trace = SensorFrameTrace()
+        trace.record("world", 52, "world_tick")
+        trace.record(
+            "world",
+            52,
+            "world_snapshot",
+            simulation_timestamp=2.6,
+            tick_frame_id=52,
+        )
+
+        tick_event, snapshot_event = trace.snapshot()["events"]
+        self.assertEqual(tick_event["frame_id"], 52)
+        self.assertIsNone(tick_event["simulation_timestamp"])
+        self.assertEqual(snapshot_event["frame_id"], 52)
+        self.assertEqual(snapshot_event["tick_frame_id"], 52)
+        self.assertEqual(snapshot_event["simulation_timestamp"], 2.6)
+        self.assertIsInstance(snapshot_event["monotonic_timestamp"], float)
+
+    def test_listener_outcomes_record_return_and_exception_without_hiding_error(self) -> None:
+        class FakeSensor:
+            def __init__(self, error: Exception | None = None) -> None:
+                self.error = error
+
+            def listen(self, _callback: Any) -> None:
+                if self.error is not None:
+                    raise self.error
+
+        trace = SensorFrameTrace()
+        outcomes: dict[str, dict[str, Any]] = {}
+        _listen_to_sensor(
+            "rgb",
+            FakeSensor(),
+            lambda _measurement: None,
+            outcomes,
+            trace,
+        )
+        self.assertTrue(outcomes["rgb"]["invoked"])
+        self.assertTrue(outcomes["rgb"]["returned_without_exception"])
+        self.assertIsNone(outcomes["rgb"]["raised_exception"])
+        self.assertEqual(trace.snapshot()["events"][-1]["event"], "listen_returned")
+
+        failing_sensor = FakeSensor(RuntimeError("listen failed"))
+        with self.assertRaisesRegex(RuntimeError, "listen failed"):
+            _listen_to_sensor(
+                "depth",
+                failing_sensor,
+                lambda _measurement: None,
+                outcomes,
+                trace,
+            )
+        self.assertFalse(outcomes["depth"]["returned_without_exception"])
+        self.assertEqual(
+            outcomes["depth"]["raised_exception"],
+            {"type": "RuntimeError", "message": "listen failed"},
+        )
+        self.assertEqual(trace.snapshot()["events"][-1]["event"], "listen_raised")
+
+    def test_callback_trace_preserves_measurement_and_queue_acceptance(self) -> None:
+        measurement = self._measurement(10, 0.5)
+        sensor_queue: queue.Queue[SimpleNamespace] = queue.Queue()
+        diagnostics = SensorCallbackDiagnostics(("rgb",))
+        trace = SensorFrameTrace()
+        trace.configure(10)
+        callback = _sensor_queue_callback("rgb", sensor_queue, diagnostics, trace)
+
+        callback(measurement)
+        maps: dict[str, dict[int, SimpleNamespace]] = {"rgb": {}}
+        _drain_sensor_queues(
+            {"rgb": sensor_queue},
+            maps,
+            10,
+            11,
+            trace,
+            10,
+        )
+
+        self.assertTrue(sensor_queue.empty())
+        self.assertIs(maps["rgb"][10], measurement)
+        callback_events = trace.snapshot()["events"]
+        for event_name in ("callback_entry", "after_queue_put"):
+            event = next(
+                event
+                for event in callback_events
+                if event["event"] == event_name
+            )
+            self.assertEqual(event["frame_id"], 10)
+            self.assertEqual(event["simulation_timestamp"], 0.5)
 
     def test_lag_failure_diagnostics_report_queue_and_map_ids_without_consuming(self) -> None:
         queues: dict[str, queue.Queue[SimpleNamespace]] = {
@@ -456,6 +578,14 @@ class MetadataAndConfigurationTests(unittest.TestCase):
             f"RuntimeError: {timeout_message}",
         )
         self.assertEqual(persisted["callback_diagnostics"]["by_sensor"]["rgb"]["callback_count"], 0)
+        self.assertEqual(
+            persisted["callback_diagnostics"]["listener_outcomes"],
+            {},
+        )
+        self.assertIn(
+            "does not verify server publication",
+            persisted["callback_diagnostics"]["listener_outcomes_note"],
+        )
         self.assertEqual(persisted["sensor_frame_trace"], trace_payload)
 
     def test_final_report_write_failure_cannot_leave_success_status(self) -> None:
